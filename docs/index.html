@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+
+  <title>Veritas — Fé, Palavra e Verdade</title>
+
+  <meta name="description" content="Veritas é um projeto independente que une fé católica e tecnologia para aproximar a Palavra de Deus, a liturgia e a oração do cotidiano.">
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-soft: #0e121a;
+      --surface: #141b27;
+      --gold: #c6a66b;
+      --gold-light: #e5cf9e;
+      --text: #f1f0ec;
+      --muted: #a4a9b3;
+      --border: rgba(255,255,255,.09);
+      --container: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--container), 90%);
+      margin: auto;
+    }
+
+    .serif {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* Navegação */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9,11,16,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      font-size: 1.1rem;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-button {
+      border: 1px solid rgba(198,166,107,.5);
+      color: var(--gold-light) !important;
+      padding: 9px 17px;
+      border-radius: 4px;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(44,58,81,.28), transparent 48%),
+        linear-gradient(110deg, #090b10 35%, #101725 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border: 1px solid rgba(198,166,107,.12);
+      border-radius: 50%;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow:
+        0 0 0 35px rgba(198,166,107,.018),
+        0 0 0 75px rgba(198,166,107,.012);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      padding: 100px 0;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: 1.04;
+      font-weight: 500;
+      margin: 24px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: #b5bac4;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+      margin-top: 36px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 23px;
+      border-radius: 4px;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: .25s ease;
+    }
+
+    .button-primary {
+      background: var(--gold);
+      color: #111318;
+    }
+
+    .button-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .button-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .hero-note {
+      margin-top: 28px;
+      color: #818895;
+      font-size: .78rem;
+      letter-spacing: .5px;
+    }
+
+    /* Frase */
+
+    .quote-section {
+      padding: 85px 0;
+      text-align: center;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote-mark {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .quote-section blockquote {
+      max-width: 850px;
+      margin: 12px auto 20px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .quote-section p {
+      color: var(--muted);
+      font-size: .8rem;
+      letter-spacing: 1px;
+    }
+
+    /* Propósito */
+
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .purpose-text h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.2;
+      font-weight: 500;
+      margin: 18px 0 25px;
+    }
+
+    .purpose-text p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .purpose-visual {
+      min-height: 370px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle, rgba(198,166,107,.13), transparent 65%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .purpose-visual::before,
+    .purpose-visual::after {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(198,166,107,.13);
+      border-radius: 50%;
+    }
+
+    .purpose-visual::after {
+      width: 330px;
+      height: 330px;
+    }
+
+    .purpose-visual img {
+      width: 155px;
+      height: 155px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
+    }
+
+    /* Recursos */
+
+    .resources {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 30px;
+      transition: .25s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(198,166,107,.45);
+    }
+
+    .resource-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      border: 1px solid rgba(198,166,107,.3);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      margin-bottom: 23px;
+    }
+
+    .resource-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .resource-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Princípios */
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 45px;
+    }
+
+    .principle {
+      border-top: 1px solid rgba(198,166,107,.45);
+      padding-top: 23px;
+    }
+
+    .principle h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .principle p {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    /* Tecnologia */
+
+    .technology {
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(39,53,75,.23), transparent 55%),
+        var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .technology-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .technology h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 16px 0 23px;
+    }
+
+    .technology p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .tech-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tech-item {
+      background: rgba(20,27,39,.8);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 22px;
+    }
+
+    .tech-item strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .tech-item span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .open-source {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-left: 2px solid var(--gold);
+      background: rgba(198,166,107,.06);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .open-source a {
+      color: var(--gold-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Download */
+
+    .download {
+      text-align: center;
+      padding: 105px 0;
+    }
+
+    .download h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 500;
+      margin: 18px auto;
+      line-height: 1.2;
+    }
+
+    .download p {
+      color: var(--muted);
+      max-width: 570px;
+      margin: 0 auto;
+    }
+
+    .download .button {
+      margin-top: 30px;
+    }
+
+    .download-note {
+      margin-top: 18px !important;
+      font-size: .78rem;
+    }
+
+    /* Rodapé */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      background: #07090d;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .footer-brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .copyright {
+      color: #707784;
+      font-size: .75rem;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    /* Responsividade */
+
+    @media (max-width: 800px) {
+      .nav-links {
+        gap: 16px;
+        font-size: .78rem;
+      }
+
+      .purpose-grid,
+      .technology-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .purpose-visual {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: .95rem;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links li:nth-child(1),
+      .nav-links li:nth-child(2) {
+        display: none;
+      }
+
+      .nav-button {
+        padding: 7px 11px;
+      }
+
+      .hero {
+        min-height: 590px;
+      }
+
+      .hero::after {
+        width: 280px;
+        height: 280px;
+        right: -140px;
+        opacity: .6;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: .98rem;
+      }
+
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resource-card {
+        padding: 25px;
+      }
+
+      .tech-stack {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="#inicio" class="brand" aria-label="Veritas - início">
+        <img src="../assets/veritas-icon.png" alt="">
+        VERI<span>TAS</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#proposito">O propósito</a></li>
+          <li><a href="#recursos">O aplicativo</a></li>
+          <li><a href="#tecnologia">Tecnologia</a></li>
+          <li><a class="nav-button" href="#download">Conhecer o Veritas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Fé · Palavra · Verdade</span>
+
+          <h1>
+            A tecnologia a serviço da <span>fé.</span>
+          </h1>
+
+          <p>
+            Um espaço para encontrar a Palavra de Deus,
+            acompanhar a liturgia e cultivar a vida de oração.
+            Simplicidade e tecnologia a serviço de uma caminhada
+            espiritual mais consciente.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proposito" class="button button-primary">
+              Conheça o projeto
+            </a>
+
+            <a href="#recursos" class="button button-outline">
+              Descubra o aplicativo
+            </a>
+          </div>
+
+          <div class="hero-note">
+            UM PROJETO INDEPENDENTE · GRATUITO · CÓDIGO ABERTO
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container">
+        <div class="quote-mark">“</div>
+
+        <blockquote>
+          Conhecereis a verdade, e a verdade vos libertará.
+        </blockquote>
+
+        <p>JOÃO 8,32</p>
+      </div>
+    </section>
+
+    <section class="section" id="proposito">
+      <div class="container purpose-grid">
+
+        <div class="purpose-text">
+          <span class="eyebrow">Nossa essência</span>
+
+          <h2>
+            Mais do que tecnologia.
+            <span class="gold">Um propósito.</span>
+          </h2>
+
+          <p>
+            O Veritas nasceu da ideia de aproximar a tecnologia
+            daquilo que realmente importa: a fé, a Palavra de Deus
+            e a vida espiritual.
+          </p>
+
+          <p>
+            Em meio à velocidade do mundo digital, queremos oferecer
+            um ambiente simples e organizado, que ajude cada pessoa
+            a encontrar momentos de leitura, reflexão e oração.
+          </p>
+
+          <p>
+            Não buscamos substituir a vida comunitária da Igreja,
+            a formação cristã ou a participação na liturgia.
+            Queremos ser uma ferramenta de apoio nessa caminhada.
+          </p>
+        </div>
+
+        <div class="purpose-visual">
+          <img src="../assets/veritas-icon.png" alt="Símbolo do projeto Veritas">
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section resources" id="recursos">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">O aplicativo</span>
+
+          <h2>
+            Recursos para alimentar a vida espiritual.
+          </h2>
+
+          <p>
+            Diferentes ferramentas reunidas em um só lugar,
+            pensadas para acompanhar os momentos de leitura,
+            estudo e oração.
+          </p>
+        </div>
+
+        <div class="resource-grid">
+
+          <article class="resource-card">
+            <div class="resource-icon">✦</div>
+            <h3>Liturgia diária</h3>
+            <p>
+              Acompanhe a celebração do dia, o calendário litúrgico,
+              as leituras e as reflexões.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-icon">✝</div>
+            <h3>Bíblia Sagrada</h3>
+            <p>
+              Consulte os livros e capítulos da Bíblia em uma
+              experiência de leitura pensada para a reflexão.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-icon">◇</div>
+            <h3>Orações e devoções</h3>
+            <p>
+              Uma biblioteca de orações e preces para diferentes
+              momentos da caminhada cristã.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-icon">⌑</div>
+            <h3>Notas e coleções</h3>
+            <p>
+              Organize estudos, pensamentos e anotações pessoais
+              em pastas e coleções.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-icon">◷</div>
+            <h3>Rotina de oração</h3>
+            <p>
+              Utilize lembretes e notificações para cultivar
+              uma rotina de leitura e oração.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-icon">↗</div>
+            <h3>Compartilhamento</h3>
+            <p>
+              Compartilhe trechos, notas e conteúdos da Palavra
+              em formatos preparados para divulgação.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Nossos princípios</span>
+
+          <h2>
+            A simplicidade também é uma escolha.
+          </h2>
+
+          <p>
+            Acreditamos que a tecnologia deve facilitar,
+            não competir com aquilo que merece nossa atenção.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+
+          <article class="principle">
+            <h3>Essencialidade</h3>
+            <p>
+              Uma experiência organizada, com foco no conteúdo
+              e sem complexidade desnecessária.
+            </p>
+          </article>
+
+          <article class="principle">
+            <h3>Acessibilidade</h3>
+            <p>
+              Recursos de leitura, ajustes de texto e temas
+              que ajudam a tornar o aplicativo mais confortável.
+            </p>
+          </article>
+
+          <article class="principle">
+            <h3>Independência</h3>
+            <p>
+              Um projeto independente, gratuito e aberto
+              à colaboração da comunidade.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section technology" id="tecnologia">
+      <div class="container technology-grid">
+
+        <div>
+          <span class="eyebrow">Fé e inovação</span>
+
+          <h2>
+            Construído com tecnologia,
+            guiado por um propósito.
+          </h2>
+
+          <p>
+            O Veritas também é um projeto de desenvolvimento
+            independente. Utilizamos tecnologias modernas
+            para construir uma aplicação multiplataforma,
+            com atenção à organização, desempenho e experiência
+            de utilização.
+          </p>
+
+          <p>
+            O código aberto permite que outras pessoas conheçam
+            sua estrutura, acompanhem sua evolução e contribuam
+            para o seu desenvolvimento.
+          </p>
+
+          <div class="open-source">
+            O Veritas é distribuído sob a licença MIT.
+            Conheça o código e acompanhe o desenvolvimento
+            no <a href="https://github.com/Raffburton/Veritas" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </div>
+        </div>
+
+        <div class="tech-stack">
+
+          <div class="tech-item">
+            <strong>React Native</strong>
+            <span>Desenvolvimento mobile</span>
+          </div>
+
+          <div class="tech-item">
+            <strong>Expo</strong>
+            <span>Plataforma de desenvolvimento</span>
+          </div>
+
+          <div class="tech-item">
+            <strong>TypeScript</strong>
+            <span>Tipagem e organização do código</span>
+          </div>
+
+          <div class="tech-item">
+            <strong>Open Source</strong>
+            <span>Projeto sob licença MIT</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="container">
+
+        <span class="eyebrow">Conheça o Veritas</span>
+
+        <h2>
+          Um espaço para a fé<br>
+          no cotidiano.
+        </h2>
+
+        <p>
+          Conheça o projeto, explore seus recursos e acompanhe
+          sua evolução. O aplicativo está disponível para Android
+          por meio dos lançamentos oficiais.
+        </p>
+
+        <a
+          href="https://github.com/Raffburton/Veritas/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button button-primary"
+        >
+          Acessar downloads oficiais ↗
+        </a>
+
+        <p class="download-note">
+          Consulte a versão disponível e as instruções de instalação
+          na página oficial de lançamentos.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-content">
+
+        <a href="#inicio" class="footer-brand">
+          <img src="../assets/veritas-icon.png" alt="">
+          VERITAS
+        </a>
+
+        <div class="footer-links">
+          <a href="https://github.com/Raffburton/Veritas" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Raffburton/Veritas/releases" target="_blank" rel="noopener noreferrer">Downloads</a>
+          <a href="https://github.com/Raffburton/Veritas/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT</a>
+        </div>
+
+      </div>
+
+      <p class="copyright">
+        © <span id="year"></span> Veritas. Um projeto independente.
+        <br>
+        Desenvolvido com tecnologia e propósito.
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
